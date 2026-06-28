@@ -1,6 +1,6 @@
 {
   "name": "@walde.ai/vue",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Vue integration for the Walde SDK",
   "type": "module",
   "main": "dist/index.cjs",
@@ -18,19 +18,19 @@
     "dist"
   ],
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && tsc --emitDeclarationOnly",
     "dev": "node build.mjs --watch",
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@walde.ai/sdk": "^0.0.6",
+    "@walde.ai/sdk": "^0.0.7",
     "vue": "^3.5.0"
   },
   "dependencies": {
     "marked": "^17.0.0"
   },
   "devDependencies": {
-    "@walde.ai/sdk": "0.0.6",
+    "@walde.ai/sdk": "0.0.7",
     "typescript": "~5.7.0"
   }
 }
