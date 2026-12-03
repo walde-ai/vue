@@ -5,6 +5,7 @@ import type { ManifestContent } from '@walde.ai/sdk/browser';
 
 import { waldeKey } from '../internal/context';
 import { WaldeUsageError, WaldeValidationError } from '../internal/errors';
+import { isNativePost } from '../internal/native-post';
 
 export interface ArticleContent {
   body: string;
@@ -81,5 +82,7 @@ export function useArticle(slug: MaybeRefOrGetter<string>): UseArticleReturn {
 }
 
 function findBySlug(manifest: ManifestContent[], slug: string): ManifestContent | undefined {
-  return manifest.find(c => c.key === slug || c.key.endsWith(`/${slug}`));
+  // An article slug resolves to a native post only: a custom-format post
+  // sharing the slug has no markdown body to render.
+  return manifest.find(c => isNativePost(c) && (c.key === slug || c.key.endsWith(`/${slug}`)));
 }

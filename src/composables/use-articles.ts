@@ -2,6 +2,7 @@ import { inject, onMounted, ref, shallowRef, type Ref } from 'vue';
 
 import { waldeKey } from '../internal/context';
 import { WaldeUsageError } from '../internal/errors';
+import { isNativePost } from '../internal/native-post';
 
 export interface Article {
   slug: string;
@@ -27,7 +28,9 @@ export function useArticles(): UseArticlesReturn {
   onMounted(async () => {
     try {
       const manifest = await ctx.manifestCache.load();
-      articles.value = manifest.map(toArticle);
+      // Only native posts are articles: a custom-format post (a catalogue, a
+      // brand, an agent) carries typed fields and no markdown body.
+      articles.value = manifest.filter(isNativePost).map(toArticle);
     } catch (e) {
       error.value = e instanceof Error ? e : new Error(String(e));
     } finally {
