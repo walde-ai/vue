@@ -13,7 +13,7 @@ const shared = {
   bundle: true,
   sourcemap: true,
   target: ['es2022'],
-  external: ['vue', '@walde.ai/sdk'],
+  external: ['vue', 'vue-router', '@walde.ai/sdk'],
   logLevel: 'info',
 };
 

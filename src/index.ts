@@ -14,6 +14,13 @@ export type { ArticleContent, UseArticleReturn } from './composables/use-article
 export { useArticles } from './composables/use-articles';
 export type { Article, UseArticlesReturn } from './composables/use-articles';
 
+// Authentication composable and router guard
+export { useAuth } from './composables/use-auth';
+export type { UseAuthReturn } from './composables/use-auth';
+export { authGuard } from './router/auth-guard';
+export type { AuthGuardOptions } from './router/auth-guard';
+export type { WaldeRouteAuth } from './router/route-meta';
+
 // Re-exports of relevant SDK types
 export type { FrontendContent, ManifestContent, ContentPart } from '@walde.ai/sdk/browser';
 

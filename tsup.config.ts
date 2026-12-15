@@ -6,7 +6,7 @@ export default defineConfig([
     format: ['esm', 'cjs'],
     dts: true,
     sourcemap: true,
-    external: ['vue', '@walde.ai/sdk'],
+    external: ['vue', 'vue-router', '@walde.ai/sdk'],
     clean: true,
   },
   {

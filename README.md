@@ -11,9 +11,9 @@ your Vue application, with built-in caching, service worker support, and reactiv
 npm i @walde.ai/vue
 ```
 
-`@walde.ai/vue` requires `@walde.ai/sdk` and `vue` as peer dependencies:
+`@walde.ai/vue` requires `@walde.ai/sdk`, `vue` and `vue-router` (`^4.2.0 || ^5.0.0`) as peer dependencies:
 ```bash
-npm i @walde.ai/sdk vue
+npm i @walde.ai/sdk vue vue-router
 ```
 
 ## Quick Start
@@ -25,7 +25,7 @@ import { createWalde } from '@walde.ai/vue';
 import App from './App.vue';
 
 const app = createApp(App);
-app.use(createWalde({ url: 'https://content.your-walde-site.com' }));
+app.use(createWalde({ url: window.location.origin, serviceWorker: false }));
 app.mount('#app');
 ```
 
@@ -50,6 +50,29 @@ const { contents, loading } = useContentList();
 - **`useContentList()`** — Reactively loads and returns the full content manifest.
 - **`useContent(key)`** — Loads a single content item by key, with locale support.
 - **`useArticle(key)`** — Loads and renders a Markdown content item as HTML.
+- **`useAuth()`** / **`useAuth('<pool>')`** — The user-pool session as reactive state: `user`,
+  `isAuthenticated`, `isLoading`, `error`, `inGroup(name)`, the SDK's `auth` chain, and
+  `redirectBack()`. Works without the plugin through one shared SDK instance per page.
+
+## Authentication
+
+Declare who may see a route in `meta.auth` and register one guard:
+```ts
+import { authGuard } from '@walde.ai/vue';
+
+const routes = [
+  { path: '/login', component: SignIn },
+  { path: '/orders', component: Orders, meta: { auth: true } },
+  { path: '/admin', component: Admin, meta: { auth: { groups: ['admin'] } } },
+  { path: '/support', component: Support, meta: { auth: { pool: 'staff', groups: ['support'] } } },
+];
+router.beforeEach(authGuard({ signIn: '/login', forbidden: '/forbidden' }));
+```
+
+A signed-out visitor is sent to `/login?redirect=<path>`; after signing in, `redirectBack()` returns
+to that path (only same-site paths are accepted, otherwise `/`). Group and pool names are checked at
+compile time against your project's user pools. Route guards only shape the interface: protect the
+data with the Cloud API's `auth` member.
 
 ## Service Worker
 

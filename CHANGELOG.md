@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/accelerates-it/walde/compare/v0.4.0...v0.5.0) (2026-12-15)
+
+
+### Features
+
+* **api,cdk,sdk,cli,agent-harness,skills:** Walde stores — the native document store: one table per store, access per handler, a schema version per document (spec issues/2026-12-05-walde-store) ([#1694](https://github.com/accelerates-it/walde/issues/1694)) ([efafbc5](https://github.com/accelerates-it/walde/commit/efafbc52ecc478fb58e29e7c05c7499e9b458aea))
+* site environment variables and secrets ([#1700](https://github.com/accelerates-it/walde/issues/1700)) ([f0545cb](https://github.com/accelerates-it/walde/commit/f0545cb380b11e8b3f8536dea0e171122139ff38))
+* Walde user pools (spec issues/2026-12-12-walde-user-pools, parts 1-6) ([#1721](https://github.com/accelerates-it/walde/issues/1721)) ([511ac15](https://github.com/accelerates-it/walde/commit/511ac15701babacfe2eaa2d8b1ac654d90b36a08))
+
 ## [0.4.0](https://github.com/accelerates-it/walde/compare/v0.3.2...v0.4.0) (2026-12-02)
 
 
