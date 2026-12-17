@@ -10,6 +10,7 @@
  *   distributing `groups` per pool and refusing empty arrays or wrong-pool groups.
  * - `authGuard(...)` requires both `signIn` and `forbidden` and is assignable to
  *   `router.beforeEach(...)`.
+ * - `useAuthPreset()` follows `useAuth()`'s pool typing and types its actions.
  */
 import type { Component } from 'vue';
 import { createMemoryHistory, createRouter, type RouteRecordRaw } from 'vue-router';
@@ -27,7 +28,9 @@ import {
 import {
   authGuard,
   useAuth,
+  useAuthPreset,
   type AuthGuardOptions,
+  type UseAuthPresetReturn,
   type UseAuthReturn,
   type WaldeRouteAuth,
 } from '../../index';
@@ -227,3 +230,34 @@ function pinRouteMetaAndGuardTypes(): void {
 
 void pinUseAuthTypes;
 void pinRouteMetaAndGuardTypes;
+
+function pinUseAuthPresetTypes(): void {
+  const defaultPreset: UseAuthPresetReturn<'users'> = useAuthPreset();
+  const staffPreset: UseAuthPresetReturn<'staff'> = useAuthPreset('staff');
+
+  // @ts-expect-error — undeclared pool name is refused
+  useAuthPreset('nope');
+
+  const staffUser: WaldeUser<'staff'> | null = staffPreset.user.value;
+  const hasGoogle: boolean = defaultPreset.hasGoogle.value;
+  const signedIn = defaultPreset.signInWithPassword('ada@example.com', 'secret');
+  const signedUp: Promise<boolean> = defaultPreset.signUp('ada@example.com', 'secret', { name: 'Ada' });
+  const google: Promise<void> = defaultPreset.signInWithGoogle('/account');
+  const completed: Promise<boolean> = defaultPreset.completeGoogleSignIn();
+  // @ts-expect-error — the profile carries a name
+  defaultPreset.signUp('ada@example.com', 'secret', {});
+
+  void signedIn.then((outcome) => {
+    if (outcome !== null && outcome.status === 'signed-in') {
+      const user: WaldeUser<'users'> = outcome.user;
+      void user;
+    }
+  });
+  void staffUser;
+  void hasGoogle;
+  void signedUp;
+  void google;
+  void completed;
+}
+
+void pinUseAuthPresetTypes;

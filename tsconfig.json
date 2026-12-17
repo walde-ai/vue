@@ -16,5 +16,5 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*"],
-  "exclude": ["src/service-worker/walde-sw.ts", "src/**/__tests__/**", "node_modules", "dist"]
+  "exclude": ["src/service-worker/walde-sw.ts", "src/**/__tests__/**", "src/**/*.spec.ts", "node_modules", "dist"]
 }

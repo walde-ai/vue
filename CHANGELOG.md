@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/accelerates-it/walde/compare/v0.5.0...v0.6.0) (2026-12-17)
+
+
+### Features
+
+* **sdk,api,cli,vue,docs:** presets and Google sign-in for user pools ([#1818](https://github.com/accelerates-it/walde/issues/1818)) ([ba82625](https://github.com/accelerates-it/walde/commit/ba826258c25e81c580fa370d3122b9a295fb6ed2))
+
 ## [0.5.0](https://github.com/accelerates-it/walde/compare/v0.4.0...v0.5.0) (2026-12-15)
 
 
