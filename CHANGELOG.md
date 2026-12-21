@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.9.1](https://github.com/accelerates-it/walde/compare/v0.9.0...v0.9.1) (2026-12-21)
+
+
+### Miscellaneous Chores
+
+* **vue:** released in lockstep with the walde group (no changes of its own)
+
+## [0.9.0](https://github.com/accelerates-it/walde/compare/v0.8.0...v0.9.0) (2026-12-21)
+
+
+### Features
+
+* **files:** native file storage: private stores, uploads and public files, developer tools ([#1855](https://github.com/accelerates-it/walde/issues/1855), [#1853](https://github.com/accelerates-it/walde/issues/1853), [#1854](https://github.com/accelerates-it/walde/issues/1854)) ([06c97fc](https://github.com/accelerates-it/walde/commit/06c97fced975331b98087634e883f77341f039fc))
+* scheduled and event-driven Task execution — schedule and event triggers, their alarms, telemetry and staff operations (issues [#1737](https://github.com/accelerates-it/walde/issues/1737) to [#1740](https://github.com/accelerates-it/walde/issues/1740)) ([2696c08](https://github.com/accelerates-it/walde/commit/2696c08b60de1e13c25969ff64248a61f4cad35f))
+* **vue,skills,docs:** useWalde() returns the plugin's SDK client so components and adapters share one client and session ([#1883](https://github.com/accelerates-it/walde/issues/1883)) ([#1895](https://github.com/accelerates-it/walde/issues/1895)) ([75cf757](https://github.com/accelerates-it/walde/commit/75cf7574cdb34474fb483ea7bb622547e75e73f1))
+
+
+### Bug Fixes
+
+* **cdk:** move the file admin routes into their own SiteFilesApi stack, and sync the lockfiles with the SDK's new dependency ([c44a8ed](https://github.com/accelerates-it/walde/commit/c44a8edd63310ce587f4bcd5842d9b74b4ec7b37))
+
 ## [0.8.0](https://github.com/accelerates-it/walde/compare/v0.7.0...v0.8.0) (2026-12-18)
 
 

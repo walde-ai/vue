@@ -1,6 +1,8 @@
 // Plugin
 export { createWalde } from './plugin';
 export type { WaldePluginOptions } from './plugin';
+export { useWalde } from './composables/use-walde';
+export type { Walde } from './internal/context';
 
 // Generic composables
 export { useContent } from './composables/use-content';
