@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/accelerates-it/walde/compare/v0.9.1...v0.10.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **vue,docs:** an offline signed-in person stays signed in, and authGuard renders the page with the error ([#1982](https://github.com/accelerates-it/walde/issues/1982)) ([7ffcf0a](https://github.com/accelerates-it/walde/commit/7ffcf0af26657783d8e66918db5c3d1916d8b04b)), closes [#1962](https://github.com/accelerates-it/walde/issues/1962)
+
 ## [0.9.1](https://github.com/accelerates-it/walde/compare/v0.9.0...v0.9.1) (2026-12-21)
 
 

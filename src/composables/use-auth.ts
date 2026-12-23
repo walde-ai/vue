@@ -24,6 +24,7 @@ export interface UseAuthReturn<P extends string = DefaultUserPoolName> {
   readonly user: Readonly<Ref<WaldeUser<P> | null>>;
   readonly isAuthenticated: Readonly<Ref<boolean>>;
   readonly isLoading: Readonly<Ref<boolean>>;
+  /** The error of the last session check, or `null`. A check without a connection sets it and keeps `user`. */
   readonly error: Readonly<Ref<WaldeError | null>>;
   readonly inGroup: (name: PoolGroupName<P>) => boolean;
   readonly auth: AuthFuture<P>;

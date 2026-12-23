@@ -74,6 +74,11 @@ to that path (only same-site paths are accepted, otherwise `/`). Group and pool 
 compile time against your project's user pools. Route guards only shape the interface: protect the
 data with the Cloud API's `auth` member.
 
+Without a connection a signed-in user stays signed in: `useAuth()` keeps `user` and sets `error`, and
+the guard decides with that user. On a first page load offline nobody is known yet, so the guard lets
+the navigation through and the page renders with `user` `null` and `error` set, for you to show an
+offline state. The next guarded navigation with a connection checks the session again.
+
 ## Service Worker
 
 The package includes a service worker (`walde-sw.js`) for offline content caching. Copy it to your

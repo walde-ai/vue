@@ -3,6 +3,7 @@ import type { RouteLocationNormalized, RouteLocationRaw } from 'vue-router';
 import { authSessionStoreFor } from '../internal/auth-session-store';
 import { WaldeUsageError } from '../internal/errors';
 import { resolveWalde } from '../internal/resolve-walde';
+import { gotNoAnswer } from '../internal/session-failure';
 import type { WaldeRouteAuth } from './route-meta';
 
 const REDIRECT_QUERY_PARAM = 'redirect';
@@ -85,6 +86,11 @@ export function authGuard(
     const result = await store.current();
 
     if (result.isErr()) {
+      if (gotNoAnswer(result.error)) {
+        // Whether anybody is signed in is unknown, and the sign-in page needs the network too:
+        // the page renders and shows `error` from `useAuth`.
+        return true;
+      }
       return {
         path: signInPath,
         query: { [REDIRECT_QUERY_PARAM]: to.fullPath },
