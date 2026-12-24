@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/accelerates-it/walde/compare/v0.10.0...v0.11.0) (2026-12-24)
+
+
+### Features
+
+* **sdk,api,cdk,cli,vue,billing,docs:** a page receives a site's messages live through feeds ([#1963](https://github.com/accelerates-it/walde/issues/1963), [#1964](https://github.com/accelerates-it/walde/issues/1964), [#1965](https://github.com/accelerates-it/walde/issues/1965)) ([#2086](https://github.com/accelerates-it/walde/issues/2086)) ([6a3890e](https://github.com/accelerates-it/walde/commit/6a3890ea72f7c4f3bb103c630df897c291823c92))
+
 ## [0.10.0](https://github.com/accelerates-it/walde/compare/v0.9.1...v0.10.0) (2026-12-23)
 
 

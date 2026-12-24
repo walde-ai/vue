@@ -25,6 +25,10 @@ export { authGuard } from './router/auth-guard';
 export type { AuthGuardOptions } from './router/auth-guard';
 export type { WaldeRouteAuth } from './router/route-meta';
 
+// Feed composable
+export { useFeed } from './composables/use-feed';
+export type { UseFeedArguments, UseFeedListeners, UseFeedOptions, UseFeedReturn } from './composables/use-feed';
+
 // Re-exports of relevant SDK types
 export type { FrontendContent, ManifestContent, ContentPart } from '@walde.ai/sdk/browser';
 
