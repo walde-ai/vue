@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/accelerates-it/walde/compare/v0.11.0...v0.12.0) (2026-12-26)
+
+
+### Features
+
+* **workflows,cases,sdk,api,cdk,hub,cli,em,docs:** Walde's agent starts a workflow for a person, versions can be blocked, cases can be deleted, and `walde dev` runs workflows ([#2063](https://github.com/accelerates-it/walde/issues/2063), [#2064](https://github.com/accelerates-it/walde/issues/2064), [#2065](https://github.com/accelerates-it/walde/issues/2065), [#2066](https://github.com/accelerates-it/walde/issues/2066), [#2074](https://github.com/accelerates-it/walde/issues/2074), [#2076](https://github.com/accelerates-it/walde/issues/2076), [#2077](https://github.com/accelerates-it/walde/issues/2077), [#2118](https://github.com/accelerates-it/walde/issues/2118), [#2126](https://github.com/accelerates-it/walde/issues/2126), [#2128](https://github.com/accelerates-it/walde/issues/2128), [#2161](https://github.com/accelerates-it/walde/issues/2161)) ([#2172](https://github.com/accelerates-it/walde/issues/2172)) ([f829bf3](https://github.com/accelerates-it/walde/commit/f829bf3cfcd6fccd0d96f9dae9c9f54dd1d82dfe))
+
 ## [0.11.0](https://github.com/accelerates-it/walde/compare/v0.10.0...v0.11.0) (2026-12-24)
 
 
