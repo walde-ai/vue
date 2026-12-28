@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/accelerates-it/walde/compare/v0.12.0...v0.12.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **cli,sdk,vue,ws-protocol,tools,docs:** no public package ships tests, and a check refuses the name of a known customer ([#2211](https://github.com/accelerates-it/walde/issues/2211)) ([#2292](https://github.com/accelerates-it/walde/issues/2292)) ([ea06cef](https://github.com/accelerates-it/walde/commit/ea06cefe06d191c7a916a35770a966ff2585239b))
+
 ## [0.12.0](https://github.com/accelerates-it/walde/compare/v0.11.0...v0.12.0) (2026-12-26)
 
 
