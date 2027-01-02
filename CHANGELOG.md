@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.0](https://github.com/accelerates-it/walde/compare/v0.13.0...v0.14.0) (2027-01-02)
+
+
+### Features
+
+* **sdk,api,cdk,billing,contracts,docs:** a task calls Stripe with Stripe's own client ([#2090](https://github.com/accelerates-it/walde/issues/2090), 2 of 5) ([#2511](https://github.com/accelerates-it/walde/issues/2511)) ([1278e50](https://github.com/accelerates-it/walde/commit/1278e5082bc45e0eb2724d3dcb180e108c11607a))
+
+
+### Bug Fixes
+
+* locked installs, licence notices, own fonts in the hubs, clearer deploy failures, steadier tests ([#2485](https://github.com/accelerates-it/walde/issues/2485)) ([3d6dcf1](https://github.com/accelerates-it/walde/commit/3d6dcf15693cf74e7ba971f5105b1c67fd607492)), closes [#2136](https://github.com/accelerates-it/walde/issues/2136) [#2170](https://github.com/accelerates-it/walde/issues/2170) [#2324](https://github.com/accelerates-it/walde/issues/2324) [#2337](https://github.com/accelerates-it/walde/issues/2337) [#2471](https://github.com/accelerates-it/walde/issues/2471) [#2473](https://github.com/accelerates-it/walde/issues/2473)
+
 ## [0.13.0](https://github.com/accelerates-it/walde/compare/v0.12.1...v0.13.0) (2026-12-28)
 
 

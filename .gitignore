@@ -1,2 +1,5 @@
 dist/
 node_modules/
+
+# What esbuild says is in the bundle, for the check of the licence notices
+build/

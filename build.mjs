@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import esbuild from '../sdk/node_modules/esbuild/lib/main.js';
+import { noticesOf } from '../../tools/scripts/lib/bundle-notices.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,24 +22,28 @@ async function buildOnce() {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  await esbuild.build({
+  const results = [];
+  results.push(await esbuild.build({
     ...shared,
+    metafile: true,
     entryPoints: ['src/index.ts'],
     format: 'esm',
     platform: 'browser',
     outfile: path.join(outDir, 'index.js'),
-  });
+  }));
 
-  await esbuild.build({
+  results.push(await esbuild.build({
     ...shared,
+    metafile: true,
     entryPoints: ['src/index.ts'],
     format: 'cjs',
     platform: 'browser',
     outfile: path.join(outDir, 'index.cjs'),
-  });
+  }));
 
-  await esbuild.build({
+  results.push(await esbuild.build({
     bundle: true,
+    metafile: true,
     sourcemap: false,
     target: ['es2022'],
     entryPoints: ['src/service-worker/walde-sw.ts'],
@@ -46,7 +51,15 @@ async function buildOnce() {
     platform: 'browser',
     outfile: path.join(outDir, 'walde-sw.js'),
     logLevel: 'info',
-  });
+  }));
+
+  // The licences of what the bundles contain, for the package that we publish.
+  // tools/scripts/check-licence-notices.mjs compares them with the metafile,
+  // which is not published (docs/meta/third-party-licences.md).
+  const metafile = { outputs: Object.assign({}, ...results.map((result) => result.metafile.outputs)) };
+  fs.mkdirSync(path.join(__dirname, 'build'), { recursive: true });
+  fs.writeFileSync(path.join(__dirname, 'build/metafile.json'), JSON.stringify(metafile));
+  fs.writeFileSync(path.join(outDir, 'THIRD_PARTY_NOTICES.txt'), noticesOf(metafile, { base: process.cwd(), file: 'This package' }));
 }
 
 if (!watch) {
